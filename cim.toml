@@ -1,0 +1,21 @@
+# BoxGuard main configuration (based on cim-main/cim.example.toml)
+
+[store]
+path = "logs/boxguard-store.sqlite"
+origin = "boxguard-host"
+
+[skills]
+roots = []
+sweep_interval_s = 60
+inotify = true
+
+[connections]
+file = "connections.toml"
+
+[scorer]
+threshold_milli = 4000                  # z >= 4.0 for numeric features
+
+[watchdog]
+heartbeat_s = 10
+backoff_max_s = 60
+max_restarts = 5

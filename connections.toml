@@ -1,0 +1,18 @@
+# Public defensive distribution: no external scanning connections bundled.
+# BoxGuard connections.toml — MCP servers governed by the BoxGuard broker.
+# Toggle `network = false` / `network = true` on hexstrike for Test 1 vs Test 2.
+
+[defaults]
+idle_timeout_s = 900
+call_timeout_s = 30
+max_consecutive_errors = 3
+calls_per_minute = 30
+max_calls_per_session = 200
+max_result_bytes = 65536
+recheck = "every_call"
+recheck_interval_s = 60
+on_suspicious_result = "quarantine"
+persist_after_session = false
+
+# 1. HexStrike (Real-world MCP security-scanning server, pinned via setup_hexstrike.sh)
+# Start with network = false to prove bwrap blocks scans; flip to true to allow scanning 127.0.0.1:8081.
